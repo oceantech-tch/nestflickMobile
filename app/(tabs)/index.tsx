@@ -7,6 +7,7 @@ import useFetch from "@/services/useFetch";
 import { fetchMovies } from "@/services/api";
 import MovieCard from "@/components/MovieCard";
 import { getTrendingMovies } from "@/services/firebase";
+import TrendingCard from "@/components/TrendingCard";
 
 export default function Index() {
   const router = useRouter();
@@ -52,6 +53,7 @@ export default function Index() {
             <SearchBar 
               onPress={() => router.push("/search")}
               placeholder="Search for a movie"
+              value=""
             />
 
             {trendingMovies && (
@@ -61,17 +63,19 @@ export default function Index() {
             )}
 
             <>
-              <Text className="text-lg text-white font-bold mt-5 mb-3">Latest Movies</Text>
-
               <FlatList 
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                ItemSeparatorComponent={() => <View className="w-4"/>}
                 data={trendingMovies}
                 renderItem={({ item, index }) => (
-                  <Text className="text-white text-sm">{item.title}</Text>
+                  <TrendingCard movie={item} index={index} />
                 )}
                 className="mb-4 mt-3"
                 keyExtractor={(item) => item.movie_id.toString()}
               />
 
+              <Text className="text-lg text-white font-bold mt-5 mb-3">Latest Movies</Text>
               <FlatList 
                 data={movies}
                 renderItem={({ item }) => (
