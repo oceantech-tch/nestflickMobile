@@ -13,9 +13,9 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
             setLoading(true);
             setError(null);
 
-            const res = await fetchFunction();
+            const result = await fetchFunction();
 
-            setData(res);
+            setData(result);
         } catch (err) {
             // @ts-ignore
             setError(err instanceof Error ? err : new Error("An error occurred"))
