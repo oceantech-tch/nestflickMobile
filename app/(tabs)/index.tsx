@@ -1,13 +1,13 @@
+import MovieCard from "@/components/MovieCard";
 import SearchBar from "@/components/SearchBar";
+import TrendingCard from "@/components/TrendingCard";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
-import { ActivityIndicator, FlatList, Image, ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
-import useFetch from "@/services/useFetch";
 import { fetchMovies } from "@/services/api";
-import MovieCard from "@/components/MovieCard";
 import { getTrendingMovies } from "@/services/firebase";
-import TrendingCard from "@/components/TrendingCard";
+import useFetch from "@/services/useFetch";
+import { useRouter } from "expo-router";
+import { ActivityIndicator, FlatList, Image, ScrollView, Text, View } from "react-native";
 
 export default function Index() {
   const router = useRouter();
@@ -72,7 +72,7 @@ export default function Index() {
                   <TrendingCard movie={item} index={index} />
                 )}
                 className="mb-4 mt-3"
-                keyExtractor={(item) => item.movie_id.toString()}
+                keyExtractor={(item) => `trending-${item.movie_id.toString()}`}
               />
 
               <Text className="text-lg text-white font-bold mt-5 mb-3">Latest Movies</Text>
@@ -84,7 +84,7 @@ export default function Index() {
                     
                   />
                 )}
-                keyExtractor={(item) => item.id.toString()}
+                keyExtractor={(item) => `latest-${item.id.toString()}`}
                 numColumns={3}
                 columnWrapperStyle={{
                   justifyContent: "flex-start",
